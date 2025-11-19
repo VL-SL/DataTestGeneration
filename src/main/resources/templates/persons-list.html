@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Generated Persons List</title>
+</head>
+<body>
+<h1>Generated Persons List</h1>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>City</th>
+        <th>House Number</th>
+        <th>Phone Number</th>
+    </tr>
+    <tr th:each="person : ${persons}">
+        <td th:text="${person.id}"></td>
+        <td th:text="${person.firstName?.name}"></td>
+        <td th:text="${person.lastName?.name}"></td>
+        <td th:text="${person.city?.name}"></td>
+        <td th:text="${person.houseNumber}"></td>
+        <td th:text="${person.phoneNumber}"></td>
+    </tr>
+</table>
+</body>
+</html>
