@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<head>
+    <title>Регистрация</title>
+</head>
+<body>
+<h1>Регистрация</h1>
+
+<div th:if="${message}">
+    <div style="color: red;" th:text="${message}"></div>
+</div>
+
+<form th:action="@{/registration}" method="post">
+    <div><label> Логин: <input type="text" name="username"/> </label></div>
+    <div><label> Пароль: <input type="password" name="password"/> </label></div>
+    <div><label> Email: <input type="email" name="email"/> </label></div>
+    <div><label> ФИО: <input type="text" name="fullName"/> </label></div>
+    <div><input type="submit" value="Зарегистрироваться"/></div>
+</form>
+
+<a href="/login">Войти</a>
+</body>
+</html>
