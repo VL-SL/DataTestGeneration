@@ -21,7 +21,9 @@ public class SpringSecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .authorizeHttpRequests(authz -> authz
-                        .requestMatchers("/", "/login", "/registration", "/error").permitAll()
+                        .requestMatchers("/").authenticated()
+
+                        .requestMatchers("/login", "/registration", "/error").permitAll()
 
                         .requestMatchers("/swagger-ui/**", "/v3/api-docs/**").hasRole("ADMIN")
 

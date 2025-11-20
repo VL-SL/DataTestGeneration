@@ -27,12 +27,15 @@ public class UserService {
     }
 
     public User addUser(User user) {
+        if (user.getUsername() == null || user.getUsername().trim().isEmpty()) {
+            throw new IllegalArgumentException("Имя пользователя не может быть пустым");
+        }
+
         if (userRepository.existsByUsername(user.getUsername())) {
             throw new IllegalArgumentException("Пользователь с именем " + user.getUsername() + " уже существует");
         }
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));
-
         user.setRoles(Arrays.asList(Role.USER));
 
         return userRepository.save(user);
